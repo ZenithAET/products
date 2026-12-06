@@ -1,7 +1,72 @@
 {
   "name": "epsilon_radio_advanced",
-  "version": "2.4.4",
+  "version": "2.4.8",
   "versions": [
+    {
+      "version": "2.4.8",
+      "added": [
+        "Individual call (P25 unit-to-unit): HOME > CALL calls one unit privately. Its PTT goes to that unit only; the channel does not hear it and a busy channel does not block it. It ends from HOME > END CALL or after 20 seconds without talk. Radio types with individualCall = true (lspd and lssd by default) can call and be called; Voice.IndividualCall in config/general.lua has the settings.",
+        "Server exports StartIndividualCall(caller, target), EndIndividualCall and GetIndividualCall, for example to call a unit from a CAD dispatch screen.",
+        "Talker ID: listeners see who is transmitting under the channel name and in the channel overlay, also on scanned channels. Voice.TalkerId in config/general.lua picks the source (callsign, the name set in the radio menu, character name, server id). talkerId = false on a radio type hides it."
+      ],
+      "changed": [
+        "A busy or rejected PTT press keeps the radio up (handheld and vehicle) while the key is held and repeats the busy tone, like a real radio. Releasing the key ends both.",
+        "The version check understands pre-releases: servers on a release are only told about releases."
+      ],
+      "fixed": [
+        "Script error \"attempt to index a nil value (field 'os')\" on the client when ox_inventory updated a radio without a serial."
+      ],
+      "removed": []
+    },
+    {
+      "version": "2.4.7",
+      "added": [
+        "Vehicle radios now use a cabled hand mic (prop_radio_vehicle_mic) for the driver and passenger talk animation.",
+        "A coiled cable runs from the mic to the dash while talking. Only the talker sees it. MicCable in config/vehicles.lua sets the anchor, length, thickness and color, per vehicle model if needed."
+      ],
+      "changed": [
+        "The GPS icon is hidden while a menu is open."
+      ],
+      "fixed": [],
+      "removed": []
+    },
+    {
+      "version": "2.4.6",
+      "added": [
+        "Chat commands can be renamed or turned off in config/general.lua (Commands)."
+      ],
+      "changed": [
+        "/radio_voice_loopback and /radio_voice_echo only exist while Debug is on.",
+        "A single failed access check no longer drops a listener from the channel; the server checks again before removing them."
+      ],
+      "fixed": [
+        "Radios no longer go silent (PTT does nothing, empty channel list) after the server lost the voice session; the radio reconnects on its own."
+      ],
+      "removed": [
+        "/vehicle_radio. Use the OpenVehicleRadio key (default I)."
+      ]
+    },
+    {
+      "version": "2.4.5",
+      "added": [
+        "NativeSounds in config/general.lua turns the native button, channel, power and battery beeps on or off. Only the radio user hears them."
+      ],
+      "changed": [
+        "Admin commands on QBCore, Qbox, standalone and custom frameworks use the epsilon_radio.admin ACE (add_ace group.admin epsilon_radio.admin allow) instead of the broad command ACE. QBCore and Qbox admins keep access.",
+        "Mic pickup is quieter by default and uses seat levels for handheld radios inside vehicles too. Voice.MicPickup.Volume in config/general.lua scales it."
+      ],
+      "fixed": [
+        "/giveradio works from the server console.",
+        "Admins on standalone servers can use /giveradio and /radiotypes again.",
+        "Giving your radio to another player (ox_inventory) ends your radio session.",
+        "Radio chatter no longer plays from animals or other entities that reused a despawned patrol car's network id.",
+        "Radios no longer bleed into routing buckets (instanced interiors, shells) where the listener is not.",
+        "Channel switch, battery and other native radio clicks no longer stop playing after a while on busy servers.",
+        "Typing your channel list name no longer moves your character.",
+        "Handheld transmissions from inside a vehicle are readable again: the partner in the next seat was picked up almost as loud as the talker."
+      ],
+      "removed": []
+    },
     {
       "version": "2.4.4",
       "added": [
