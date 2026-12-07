@@ -1,7 +1,29 @@
 {
   "name": "epsilon_sharedgarages",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "versions": [
+    {
+      "version": "1.1.1",
+      "added": [
+        "Debug log when a garage vehicle that is out disappears from the world"
+      ],
+      "changed": [
+        "Vehicles can only be taken and parked near their own garage",
+        "Log names come from the server, not from the player's game",
+        "Version check understands pre-releases"
+      ],
+      "fixed": [
+        "Addon vehicles vanishing right after spawning when a nearby player had not loaded the model",
+        "Parking a vehicle could remove other cars with the same plate",
+        "A vehicle could be parked twice or into another garage",
+        "Players could rename or move vehicles by parking a different car",
+        "Admin delete could remove a player's own car with the same plate",
+        "Players could clear the damage of any vehicle",
+        "Key handling for qb-vehiclekeys",
+        "Plates longer than 8 characters are refused when adding a vehicle"
+      ],
+      "removed": []
+    },
     {
       "version": "1.1.0",
       "added": [
